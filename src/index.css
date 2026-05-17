@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nama Dhofar Services Portal - Design System
+   All colors, gradients, fonts, etc defined here.
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Primary Brand Colors - Deep Purple */
+    --background: 0 0% 100%;
+    --foreground: 270 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 30% 15%;
+
+    /* Primary - Purple brand */
+    --primary: 300 35% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light gray */
+    --secondary: 270 10% 96%;
+    --secondary-foreground: 270 30% 15%;
+
+    /* Muted - Subtle gray */
+    --muted: 270 10% 96%;
+    --muted-foreground: 270 10% 45%;
+
+    /* Accent - Purple highlight */
+    --accent: 300 30% 92%;
+    --accent-foreground: 300 35% 30%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and Input */
+    --border: 270 15% 88%;
+    --input: 270 15% 88%;
+    --ring: 300 35% 45%;
+
+    --radius: 0.5rem;
+
+    /* Status Colors */
+    --status-new: 187 75% 55%;
+    --status-approved: 142 70% 45%;
+    --status-pending: 210 80% 55%;
+    --status-rejected: 0 75% 55%;
+    --status-unsupported: 85 60% 45%;
+    --status-canceled: 0 85% 50%;
+    --status-assigned: 210 75% 50%;
+    --status-yellow: 45 95% 55%;
+
+    /* Chart Colors */
+    --chart-1: 300 35% 45%;
+    --chart-2: 30 90% 55%;
+    --chart-3: 142 70% 45%;
+    --chart-4: 210 80% 55%;
+    --chart-5: 0 75% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 270 30% 25%;
+    --sidebar-primary: 300 35% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 300 30% 95%;
+    --sidebar-accent-foreground: 300 35% 30%;
+    --sidebar-border: 270 15% 90%;
+    --sidebar-ring: 300 35% 45%;
+
+    /* Header */
+    --header-background: 0 0% 100%;
+    --header-foreground: 270 30% 15%;
+    --header-border: 270 15% 90%;
+
+    /* Login Page */
+    --login-bg: 280 45% 25%;
+    --login-card: 0 0% 100%;
+
+    /* Table */
+    --table-header: 270 10% 96%;
+    --table-row-hover: 270 10% 98%;
+    --table-border: 270 15% 92%;
+
+    /* Filter Bar */
+    --filter-bar-bg: 270 10% 97%;
+    --filter-input-bg: 0 0% 100%;
+    --filter-button-primary: 300 35% 45%;
+    --filter-button-secondary: 270 10% 70%;
+  }
+
+  .dark {
+    --background: 270 30% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 270 25% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 270 25% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 300 35% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 20% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 270 20% 18%;
+    --muted-foreground: 270 10% 60%;
+
+    --accent: 300 25% 20%;
+    --accent-foreground: 300 35% 75%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 20% 20%;
+    --input: 270 20% 20%;
+    --ring: 300 35% 55%;
+
+    --sidebar-background: 270 30% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 300 35% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 300 25% 18%;
+    --sidebar-accent-foreground: 300 35% 75%;
+    --sidebar-border: 270 20% 18%;
+    --sidebar-ring: 300 35% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100vh;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Status Badge Colors */
+  .bg-status-new {
+    @apply bg-[hsl(var(--status-new))];
+  }
+
+  .bg-status-approved {
+    @apply bg-[hsl(var(--status-approved))];
+  }
+
+  .bg-status-pending {
+    @apply bg-[hsl(var(--status-pending))];
+  }
+
+  .bg-status-rejected {
+    @apply bg-[hsl(var(--status-rejected))];
+  }
+
+  .bg-status-unsupported {
+    @apply bg-[hsl(var(--status-unsupported))];
+  }
+
+  .bg-status-canceled {
+    @apply bg-[hsl(var(--status-canceled))];
+  }
+
+  .bg-status-assigned {
+    @apply bg-[hsl(var(--status-assigned))];
+  }
+
+  .bg-status-yellow {
+    @apply bg-[hsl(var(--status-yellow))];
+  }
+
+  /* Status Text Colors */
+  .text-status-new {
+    @apply text-[hsl(var(--status-new))];
+  }
+
+  .text-status-approved {
+    @apply text-[hsl(var(--status-approved))];
+  }
+
+  .text-status-pending {
+    @apply text-[hsl(var(--status-pending))];
+  }
+
+  .text-status-rejected {
+    @apply text-[hsl(var(--status-rejected))];
+  }
+
+  .text-status-unsupported {
+    @apply text-[hsl(var(--status-unsupported))];
+  }
+
+  .text-status-canceled {
+    @apply text-[hsl(var(--status-canceled))];
+  }
+
+  .text-status-assigned {
+    @apply text-[hsl(var(--status-assigned))];
+  }
+
+  .text-status-yellow {
+    @apply text-[hsl(var(--status-yellow))];
+  }
+
+  /* Status Border Colors */
+  .border-status-new {
+    @apply border-[hsl(var(--status-new))];
+  }
+
+  .border-status-approved {
+    @apply border-[hsl(var(--status-approved))];
+  }
+
+  .border-status-pending {
+    @apply border-[hsl(var(--status-pending))];
+  }
+
+  .border-status-rejected {
+    @apply border-[hsl(var(--status-rejected))];
+  }
+
+  .border-status-unsupported {
+    @apply border-[hsl(var(--status-unsupported))];
+  }
+
+  .border-status-canceled {
+    @apply border-[hsl(var(--status-canceled))];
+  }
+
+  .border-status-assigned {
+    @apply border-[hsl(var(--status-assigned))];
+  }
+
+  .border-status-yellow {
+    @apply border-[hsl(var(--status-yellow))];
+  }
+
+  /* Login background pattern */
+  .login-bg-pattern {
+    background-color: hsl(var(--login-bg));
+    background-image: url('/src/assets/login-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Filter bar styling */
+  .filter-bar {
+    @apply bg-[hsl(var(--filter-bar-bg))] rounded-lg p-3 sm:p-4;
+  }
+
+  /* Table styling */
+  .data-table {
+    @apply w-full border-collapse;
+  }
+
+  .data-table th {
+    @apply bg-muted px-4 py-3 text-left text-xs sm:text-sm font-medium text-muted-foreground whitespace-nowrap;
+  }
+
+  .data-table td {
+    @apply px-2 sm:px-4 py-3 text-xs sm:text-sm border-b border-border;
+  }
+
+  .data-table tr {
+    @apply hover:bg-[hsl(var(--table-row-hover))] transition-colors;
+  }
+
+  /* Step wizard */
+  .step-indicator {
+    @apply relative flex items-center justify-center;
+  }
+
+  .step-indicator::after {
+    content: '';
+    @apply absolute top-1/2 left-full w-full h-0.5 bg-border -translate-y-1/2;
+  }
+
+  .step-indicator:last-child::after {
+    @apply hidden;
+  }
+
+  .step-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .step-completed {
+    @apply bg-[hsl(var(--status-approved))] text-primary-foreground;
+  }
+
+  .step-pending {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  /* Map container */
+  .map-container {
+    @apply w-full h-full min-h-[500px] rounded-lg overflow-hidden shadow-sm;
+  }
+
+  /* Sidebar transition */
+  .sidebar-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-shadow duration-200 hover:shadow-md;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-muted rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-muted-foreground/30;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out forwards;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/* ArcGIS Map Overrides */
+.esri-view {
+  @apply rounded-lg;
+}
+
+.esri-ui-corner {
+  @apply m-2;
+}
+
+.esri-widget--button {
+  @apply bg-card shadow-sm border border-border;
+}
