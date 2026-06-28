@@ -23,7 +23,7 @@ export default function Login() {
 
   const handleSubmit = async (
     e: React.FormEvent,
-    role: UserRole = "surveyor",
+    role: UserRole = "coordinator",
   ) => {
     e.preventDefault();
     setError("");
@@ -75,13 +75,13 @@ export default function Login() {
 
           {/* Header */}
           <div className="text-center space-y-1">
-            <h1 className="text-xl font-semibold text-foreground">
+            <h1 className="text-2xl font-semibold text-foreground">
               Welcome To Nama Dhofar Services Portal
             </h1>
-            <p className="text-sm font-black pb-3">
+            <p className="text-lg font-black pb-3">
               Please Sign In To Continue:
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Authorized Users Only
             </p>
           </div>
@@ -90,7 +90,7 @@ export default function Login() {
           <form onSubmit={(e) => handleSubmit(e)} className="space-y-4">
             {/* Username */}
             <div className="space-y-2">
-              <Label htmlFor="username" className="sr-only">
+              <Label htmlFor="username" className="sr-only text-base">
                 Username
               </Label>
               <div className="relative">
@@ -101,15 +101,16 @@ export default function Login() {
                   placeholder="User Name*"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="pl-10"
+                  className="text-base pl-10"
                   required
+                  style={{ fontSize: "16px" }}
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="space-y-2">
-              <Label htmlFor="password" className="sr-only">
+              <Label htmlFor="password" className="sr-only text-base">
                 Password
               </Label>
               <div className="relative">
@@ -120,8 +121,9 @@ export default function Login() {
                   placeholder="Password*"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10 pr-10"
+                  className="text-base pl-10 pr-10"
                   required
+                  style={{ fontSize: "16px" }}
                 />
                 <button
                   type="button"
@@ -141,7 +143,7 @@ export default function Login() {
             <div className="text-right">
               <button
                 type="button"
-                className="text-sm text-muted-foreground hover:text-primary"
+                className="text-base text-muted-foreground hover:text-primary"
               >
                 Forget Password?
               </button>
@@ -163,7 +165,7 @@ export default function Login() {
             <div className="flex items-center justify-center p-4">
               <Button
                 type="submit"
-                className="bg-primary hover:bg-primary/90"
+                className="bg-primary text-base hover:bg-primary/90"
                 style={{ width: "50%" }}
                 disabled={isLoading}
               >

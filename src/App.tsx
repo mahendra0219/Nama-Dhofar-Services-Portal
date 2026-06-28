@@ -15,6 +15,7 @@ import CasesReport from "@/pages/surveyor/CasesReport";
 import CoordinatorDashboard from "@/pages/coordinator/CoordinatorDashboard";
 import CoordinatorCaseMap from "@/pages/coordinator/CoordinatorCaseMap";
 import ApprovedCases from "@/pages/coordinator/ApprovedCases";
+import CanceledCases from "@/pages/coordinator/CanceledCases";
 import ApprovedCasesReport from "@/pages/coordinator/ApprovedCasesReport";
 import UNEDashboard from "@/pages/une/UNEDashboard";
 import UNECaseMap from "@/pages/une/UNECaseMap";
@@ -45,10 +46,21 @@ const App = () => (
 
             {/* Coordinator Routes */}
             <Route element={<AppLayout />}>
-              <Route path="/coordinator/dashboard" element={<CoordinatorDashboard />} />
-              <Route path="/coordinator/case/:caseId" element={<CoordinatorCaseMap />} />
+              <Route
+                path="/coordinator/dashboard"
+                element={<CoordinatorDashboard />}
+              />
+              <Route
+                path="/coordinator/case/:caseId"
+                element={<CoordinatorCaseMap />}
+              />
               <Route path="/coordinator/approved" element={<ApprovedCases />} />
-              <Route path="/coordinator/report" element={<ApprovedCasesReport />} />
+              <Route path="/coordinator/canceled" element={<CanceledCases />} />
+
+              <Route
+                path="/coordinator/report"
+                element={<ApprovedCasesReport />}
+              />
             </Route>
 
             {/* UNE Engineer Routes */}

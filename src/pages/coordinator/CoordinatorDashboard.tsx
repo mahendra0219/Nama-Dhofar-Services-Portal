@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FileText, X, ArrowRight } from "lucide-react";
+import { FileText, X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FilterBar } from "@/components/features/filters/FilterBar";
@@ -14,6 +14,9 @@ import {
   Case,
   ITEMS_PER_PAGE,
 } from "@/config";
+import FileTextIcon from "@/assets/Coordinator/File.svg";
+import Remainder from "@/assets/Coordinator/Remainder.svg";
+import ArrowRight from "@/assets/Coordinator/ArrowRight.svg";
 
 const COORDINATOR_STATUS_FILTERS = ["All Cases", "Assigned", "New Case"];
 
@@ -75,19 +78,19 @@ export default function CoordinatorDashboard() {
   };
 
   return (
-    <div className="animate-fade-in h-full flex flex-col">
+    <div className="animate-fade-in h-full flex flex-col rounded-t-lg">
       {/* Header */}
       <Card className="flex-shrink-0">
         <CardHeader className="pb-2">
-          <CardTitle className="text-lg lg:text-xl font-semibold text-primary">
+          <CardTitle className="text-2xl font-semibold text-primary">
             Cases Dashboard
           </CardTitle>
-          <p className="text-xs lg:text-sm text-muted-foreground">
+          <p className="text-base font-medium text-muted-foreground">
             Total No. Of Cases: 129
           </p>
         </CardHeader>
-        <CardContent className="space-y-0">
-          <div className="bg-primary text-primary-foreground rounded-t-lg p-4">
+        <CardContent className="space-y-0 p-0">
+          <div className="bg-primary text-primary-foreground p-4 overflow-hidden">
             <FilterBar
               searchValue={searchValue}
               onSearchChange={setSearchValue}
@@ -108,7 +111,7 @@ export default function CoordinatorDashboard() {
               onReset={handleReset}
             />
           </div>
-          <div className="p-4 bg-card">
+          <div className="px-10 py-4 bg-card">
             <FilterChips
               options={COORDINATOR_STATUS_FILTERS}
               selected={chipFilter}
@@ -122,10 +125,13 @@ export default function CoordinatorDashboard() {
       </Card>
 
       {/* Table */}
-      <Card className="flex flex-col overflow-hidden">
-        <CardContent className="flex-1 p-0 overflow-auto">
-          <table className="data-table">
-            <thead>
+      <Card className="pl-10 flex flex-col">
+        <CardContent
+          className="p-0 overflow-auto"
+          style={{ height: "45vh", overflowY: "auto" }}
+        >
+          <table className="cases-data-table data-table">
+            <thead className="bg-white text-primary-foreground sticky top-0 z-10">
               <tr>
                 <th className="w-8"></th>
                 <th>Case ID</th>
@@ -165,7 +171,19 @@ export default function CoordinatorDashboard() {
                         className="h-8 w-8"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <FileText className="h-4 w-4" />
+                        <img
+                          src={FileTextIcon}
+                          alt="File"
+                          className="h-4 w-4"
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <img src={Remainder} alt="Image" className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -177,12 +195,16 @@ export default function CoordinatorDashboard() {
                       </Button>
                       {caseItem.status === "New Case" && (
                         <Button
-                          variant="status-new"
+                          variant="ghost"
                           size="icon"
                           className="h-8 w-8"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <ArrowRight className="h-4 w-4" />
+                          <img
+                            src={ArrowRight}
+                            alt="Arrow Right"
+                            className="h-4 w-4"
+                          />
                         </Button>
                       )}
                     </div>

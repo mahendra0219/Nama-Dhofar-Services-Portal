@@ -20,7 +20,7 @@ export function StepWizard({
   className,
 }: StepWizardProps) {
   return (
-    <div className={cn("flex w-full overflow-hidden rounded-sm", className)}>
+    <div className={cn("flex w-[40%] overflow-hidden rounded-sm", className)}>
       {steps.map((step, index) => {
         const isCompleted = step.id < currentStep;
         const isCurrent = step.id === currentStep;

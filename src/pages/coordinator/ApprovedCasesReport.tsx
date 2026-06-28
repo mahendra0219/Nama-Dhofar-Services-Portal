@@ -16,6 +16,13 @@ import {
   CheckCircle,
   XCircle,
 } from "lucide-react";
+import TotalCases from "@/assets/Coordinator/TotalCases.svg";
+import AssignedCases from "@/assets/Coordinator/AssignedCases.svg";
+import NewCases from "@/assets/Coordinator/NewCases.svg";
+import ForwaredUNECases from "@/assets/Coordinator/ForwaredUNECases.svg";
+import CompletedCases from "@/assets/Coordinator/CompletedCases.svg";
+import { Button } from "@/components/ui/button";
+import exportIcon from "@/assets/Coordinator/Export.svg";
 
 export default function CasesReport() {
   const [searchValue, setSearchValue] = useState("");
@@ -23,6 +30,9 @@ export default function CasesReport() {
   const [dateTo, setDateTo] = useState("");
   const [statusFilter, setStatusFilter] = useState("All Cases");
   const [typeFilter, setTypeFilter] = useState("All");
+  const [sentToCCMB, setSentToCCMB] = useState("All");
+  const [ccmbCompleted, setCCMBCompleted] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Donut chart for Cases by Status
   const statusChartOption = {
@@ -38,8 +48,8 @@ export default function CasesReport() {
       {
         name: "Cases by Status",
         type: "pie",
-        radius: ["40%", "70%"],
-        center: ["35%", "50%"],
+        radius: ["40%", "60%"],
+        center: ["25%", "50%"],
         avoidLabelOverlap: false,
         label: {
           show: true,
@@ -85,6 +95,13 @@ export default function CasesReport() {
     tooltip: {
       trigger: "axis",
     },
+    grid: {
+      left: "center", // Centers the grid horizontally
+      top: "5%", // Centers the grid vertically
+      width: "80%", // Restricts width to allow centering visibility
+      height: "50%", // Restricts height to allow centering visibility
+      containLabel: true, // Ensures X/Y axis text doesn't overflow
+    },
     xAxis: {
       type: "category",
       data: REPORT_STATS.casesByMonth.map((m) => m.month),
@@ -125,8 +142,8 @@ export default function CasesReport() {
       {
         name: "Approval Status",
         type: "pie",
-        radius: ["40%", "70%"],
-        center: ["35%", "50%"],
+        radius: ["40%", "60%"],
+        center: ["25%", "50%"],
         avoidLabelOverlap: false,
         label: {
           show: true,
@@ -171,8 +188,8 @@ export default function CasesReport() {
       {
         name: "Cases by Load",
         type: "pie",
-        radius: ["40%", "70%"],
-        center: ["35%", "50%"],
+        radius: ["40%", "60%"],
+        center: ["25%", "50%"],
         avoidLabelOverlap: false,
         label: {
           show: true,
@@ -218,11 +235,19 @@ export default function CasesReport() {
         return null;
     }
   };
+  const handleReset = () => {
+    setSearchValue("");
+    setDateFrom("");
+    setDateTo("");
+    setSentToCCMB("All");
+    setCCMBCompleted("All");
+    setCurrentPage(1);
+  };
 
   return (
     <div
       className="animate-fade-in h-full flex gap-1"
-      style={{ height: "97%" }}
+      style={{ backgroundColor: "#fff" }}
     >
       <div className="flex-1 flex flex-col gap-1 min-h-0">
         {/* Filter Bar */}
@@ -235,29 +260,94 @@ export default function CasesReport() {
             </div>
           </CardHeader>
           <CardContent className="space-y-0 p-0">
-            <div className="bg-primary text-primary-foreground pt-2 pb-2 pl-4 pr-4">
-              <FilterBar
-                searchValue={searchValue}
-                onSearchChange={setSearchValue}
-                dateFrom={dateFrom}
-                dateTo={dateTo}
-                onDateFromChange={setDateFrom}
-                onDateToChange={setDateTo}
-                statusValue={statusFilter}
-                statusOptions={STATUS_FILTERS}
-                onStatusChange={setStatusFilter}
-                typeValue={typeFilter}
-                typeOptions={TYPE_FILTERS}
-                onTypeChange={setTypeFilter}
-                onApply={() => {}}
-                onReset={() => {
-                  setSearchValue("");
-                  setDateFrom("");
-                  setDateTo("");
-                  setStatusFilter("All Cases");
-                  setTypeFilter("All");
-                }}
-              />
+            <div className="bg-primary text-primary-foreground p-[15px]">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                {/* Search */}
+                <div className="relative flex-1">
+                  <input
+                    type="text"
+                    placeholder="Search"
+                    value={searchValue}
+                    onChange={(e) => setSearchValue(e.target.value)}
+                    className="w-full px-4 py-2 border rounded-lg bg-white text-sm text-foreground"
+                  />
+                </div>
+
+                {/* Date From */}
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm font-medium text-primary-foreground bg-primary/20 px-3 py-2 rounded-md whitespace-nowrap">
+                    Date From
+                  </span>
+                  <input
+                    type="date"
+                    value={dateFrom}
+                    onChange={(e) => setDateFrom(e.target.value)}
+                    className="px-4 py-2 border rounded-lg bg-white text-sm text-foreground w-36"
+                  />
+                </div>
+
+                {/* Date To */}
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm font-medium text-primary-foreground bg-primary/20 px-3 py-2 rounded-md whitespace-nowrap">
+                    To
+                  </span>
+                  <input
+                    type="date"
+                    value={dateTo}
+                    onChange={(e) => setDateTo(e.target.value)}
+                    className="px-4 py-2 border rounded-lg bg-white text-sm text-foreground w-36"
+                  />
+                </div>
+
+                {/* Sent To CCMB */}
+                <select
+                  value={sentToCCMB}
+                  onChange={(e) => setSentToCCMB(e.target.value)}
+                  className="px-4 py-2 border rounded-lg bg-white text-sm text-foreground"
+                >
+                  <option value="All">Sent To CCMB</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+
+                {/* CCMB Completed */}
+                <select
+                  value={ccmbCompleted}
+                  onChange={(e) => setCCMBCompleted(e.target.value)}
+                  className="px-4 py-2 border rounded-lg bg-white text-sm text-foreground"
+                >
+                  <option value="All">CCMB Completed</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+
+                {/* Send To UNE Eng */}
+                <select className="px-4 py-2 border rounded-lg bg-white text-sm text-foreground">
+                  <option value="All">Send To UNE Eng</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+
+                <div className="flex items-center gap-2">
+                  <Button className="bg-white text-primary hover:bg-gray-100 text-sm  font-medium">
+                    <img src={exportIcon} alt="Export" className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    className="bg-white text-primary hover:bg-gray-100 text-sm font-medium"
+                    onClick={() => setCurrentPage(1)}
+                  >
+                    Apply
+                  </Button>
+
+                  <Button
+                    variant="ghost"
+                    onClick={handleReset}
+                    className="text-sm  text-[#A5A5A5] border-white/50 bg-[#E5E5E5]"
+                  >
+                    Reset
+                  </Button>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -265,88 +355,109 @@ export default function CasesReport() {
         {/* Charts Grid Layout */}
         <div className="flex-1 flex flex-row gap-2 min-h-0">
           {/* Left Sidebar - Stats Cards */}
-          <div className="w-60 flex flex-col gap-1 overflow-y-auto custom-scrollbar flex-shrink-0 pl-3">
+          <div className="w-60 flex flex-col gap-1 flex-shrink-0 pl-3">
             {/* Total Cases */}
-            <Card>
-              <CardContent className="p-7">
-                <div className="flex items-center gap-2">
-                  <FileSpreadsheet className="h-4 w-4 text-primary flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs text-muted-foreground">Total Cases</p>
-                    <p className="text-xl font-bold">
-                      {REPORT_STATS.totalCases}
-                    </p>
-                  </div>
+            <Card className="border-[#E3E3E3] border-2">
+              <CardContent className="p-[5px]">
+                <p className="text-xs text-muted-foreground font-bold">
+                  Total Cases
+                </p>
+                <div className="flex items-center justify-between gap-2 p-[15px]">
+                  <img
+                    src={TotalCases}
+                    alt="Total Cases"
+                    className="h-8 w-8 text-primary flex-shrink-0"
+                  />
+                  <p className="text-xl font-bold">{REPORT_STATS.totalCases}</p>
                 </div>
               </CardContent>
             </Card>
 
             {/* In Progress Cases */}
-            <Card>
-              <CardContent className="p-7">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-primary flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs text-muted-foreground">In Progress</p>
-                    <p className="text-xl font-bold">
-                      {REPORT_STATS.inProgressCases}
-                    </p>
-                  </div>
+            <Card className="border-[#E3E3E3] border-2">
+              <CardContent className="p-[5px]">
+                <p className="text-xs text-muted-foreground font-bold">
+                  Assigned Cases
+                </p>
+                <div className="flex items-center justify-between gap-2 p-[15px]">
+                  <img
+                    src={AssignedCases}
+                    alt="Assigned Cases"
+                    className="h-8 w-8 text-primary flex-shrink-0"
+                  />
+
+                  <p className="text-xl font-bold">
+                    {REPORT_STATS.inProgressCases}
+                  </p>
                 </div>
               </CardContent>
             </Card>
 
             {/* Submitted Cases */}
-            <Card>
-              <CardContent className="p-7">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs text-muted-foreground">Submitted</p>
-                    <p className="text-xl font-bold">
-                      {REPORT_STATS.submittedCases}
-                    </p>
-                  </div>
+            <Card className="border-[#E3E3E3] border-2">
+              <CardContent className="p-[5px]">
+                <p className="text-xs text-muted-foreground font-bold">
+                  New Cases
+                </p>
+                <div className="flex items-center justify-between gap-2 p-[15px]">
+                  <img
+                    src={NewCases}
+                    alt="New Cases"
+                    className="h-8 w-8 text-primary flex-shrink-0"
+                  />
+
+                  <p className="text-xl font-bold">
+                    {REPORT_STATS.submittedCases}
+                  </p>
                 </div>
               </CardContent>
             </Card>
 
             {/* Unsupported Cases */}
-            <Card>
-              <CardContent className="p-7">
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4 text-primary flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs text-muted-foreground">Unsupported</p>
-                    <p className="text-xl font-bold">
-                      {REPORT_STATS.unsupportedCases}
-                    </p>
-                  </div>
+            <Card className="border-[#E3E3E3] border-2">
+              <CardContent className="p-[5px]">
+                <p className="text-xs text-muted-foreground font-bold">
+                  Completed In CC&B
+                </p>
+                <div className="flex items-center justify-between gap-2 p-[15px]">
+                  <img
+                    src={CompletedCases}
+                    alt="Completed In CC&B"
+                    className="h-8 w-8 text-primary flex-shrink-0"
+                  />
+
+                  <p className="text-xl font-bold">
+                    {REPORT_STATS.unsupportedCases}
+                  </p>
                 </div>
               </CardContent>
             </Card>
 
             {/* Ready To Start Cases */}
-            <Card>
-              <CardContent className="p-7">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-primary flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs text-muted-foreground">Ready</p>
-                    <p className="text-xl font-bold">
-                      {REPORT_STATS.readyToStartCases}
-                    </p>
-                  </div>
+            <Card className="border-[#E3E3E3] border-2">
+              <CardContent className="p-[5px]">
+                <p className="text-xs text-muted-foreground font-bold">
+                  Forwarded To UNE Engineer
+                </p>
+                <div className="flex items-center justify-between gap-2 p-[15px]">
+                  <img
+                    src={ForwaredUNECases}
+                    alt="Forwarded To UNE Engineer"
+                    className="h-8 w-8 text-primary flex-shrink-0"
+                  />
+                  <p className="text-xl font-bold">
+                    {REPORT_STATS.readyToStartCases}
+                  </p>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="flex-1 flex flex-col gap-2 min-h-0">
+          <div className="flex-1 flex flex-col gap-2 min-h-0 mb-[10px] mr-[13px]">
             {/* Top Row - 3 Charts */}
             <div className="grid grid-cols-3 gap-2 min-h-0 flex-1">
               {/* Cases by Status */}
-              <Card className="min-h-0 flex flex-col">
+              <Card className="min-h-0 flex flex-col border-[#E3E3E3] border-2">
                 <CardHeader className="pb-1 flex-shrink-0">
                   <CardTitle className="text-sm font-semibold">
                     Cases By Status
@@ -360,26 +471,11 @@ export default function CasesReport() {
                 </CardContent>
               </Card>
 
-              {/* Cases by Months */}
-              <Card className="min-h-0 flex flex-col">
-                <CardHeader className="pb-1 flex-shrink-0">
-                  <CardTitle className="text-sm font-semibold">
-                    Cases By Months
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-1 flex-1 overflow-hidden min-h-0\">
-                  <ReactECharts
-                    option={monthlyChartOption}
-                    style={{ height: "100%", width: "100%" }}
-                  />
-                </CardContent>
-              </Card>
-
               {/* Cases by Load */}
-              <Card className="min-h-0 flex flex-col">
+              <Card className="min-h-0 flex flex-col border-[#E3E3E3] border-2">
                 <CardHeader className="pb-1 flex-shrink-0">
                   <CardTitle className="text-sm font-semibold">
-                    Cases By Load
+                    Cases By Zone
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-1 flex-1 overflow-hidden min-h-0\">
@@ -389,15 +485,42 @@ export default function CasesReport() {
                   />
                 </CardContent>
               </Card>
+
+              {/* Cases by Months */}
+              <Card className="min-h-0 flex flex-col border-[#E3E3E3] border-2">
+                <CardHeader className="pb-1 flex-shrink-0">
+                  <CardTitle className="text-sm font-semibold">
+                    Cases By Months
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-1 flex-1 overflow-hidden min-h-0\">
+                  <ReactECharts option={monthlyChartOption} />
+                </CardContent>
+              </Card>
             </div>
 
             {/* Bottom Row - 2 Charts + Activity Table */}
             <div className="grid grid-cols-3 gap-2 min-h-0 flex-1">
               {/* Cases by Approval Status */}
-              <Card className="min-h-0 flex flex-col">
+              <Card className="min-h-0 flex flex-col border-[#E3E3E3] border-2">
                 <CardHeader className="pb-1 flex-shrink-0">
                   <CardTitle className="text-sm font-semibold">
-                    Cases By Approval
+                    Cases By Team
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-1 flex-1 overflow-hidden min-h-0\">
+                  <ReactECharts
+                    option={approvalChartOption}
+                    style={{ height: "100%", width: "100%" }}
+                  />
+                </CardContent>
+              </Card>
+
+              {/* Cases by Approval Status */}
+              <Card className="min-h-0 flex flex-col border-[#E3E3E3] border-2">
+                <CardHeader className="pb-1 flex-shrink-0">
+                  <CardTitle className="text-sm font-semibold">
+                    Cases By Load
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-1 flex-1 overflow-hidden min-h-0\">
@@ -409,7 +532,7 @@ export default function CasesReport() {
               </Card>
 
               {/* Recent Activity Table - Spans 2 columns */}
-              <Card className="col-span-2 min-h-0 overflow-hidden flex flex-col">
+              <Card className="min-h-0 overflow-hidden flex flex-col border-[#E3E3E3] border-2">
                 <CardHeader className="pb-1 flex-shrink-0">
                   <CardTitle className="text-sm font-semibold">
                     Recent Activity
@@ -418,7 +541,7 @@ export default function CasesReport() {
                 <CardContent className="p-1 overflow-auto min-h-0 flex-1\">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="border-b sticky top-0 bg-muted">
+                      <tr className="border-b-2 border-primary sticky top-0 text-primary z-10">
                         <th className="text-left font-semibold py-2 px-2">
                           Case ID
                         </th>
@@ -434,7 +557,7 @@ export default function CasesReport() {
                       </tr>
                     </thead>
                     <tbody>
-                      {RECENT_ACTIVITY.slice(0, 8).map((activity, index) => (
+                      {RECENT_ACTIVITY.slice(0, 4).map((activity, index) => (
                         <tr key={index} className="border-b hover:bg-accent/50">
                           <td className="py-2 px-2 flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block" />

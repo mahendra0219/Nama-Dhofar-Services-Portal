@@ -8,16 +8,16 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
   const colorClass = STATUS_COLORS[status] || "bg-muted";
-  
+
   return (
-    <span
+    <div
       className={cn(
-        "inline-block w-2 h-8 rounded-sm flex-shrink-0",
+        "w-[25px] h-[40px] rounded-sm flex-shrink-0",
         colorClass,
-        className
+        className,
       )}
       title={status}
-    />
+    ></div>
   );
 }
 
@@ -33,8 +33,8 @@ export function StatusPill({ status, className }: StatusPillProps) {
     "Submitted (Pending)": "bg-status-pending text-white",
     "Submitted (Rejected)": "bg-status-rejected text-white",
     "Unsupported Case": "bg-status-unsupported text-white",
-    "Canceled": "bg-status-canceled text-white",
-    "Assigned": "bg-status-assigned text-white",
+    Canceled: "bg-status-canceled text-white",
+    Assigned: "bg-status-assigned text-white",
   };
 
   return (
@@ -42,7 +42,7 @@ export function StatusPill({ status, className }: StatusPillProps) {
       className={cn(
         "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
         colors[status],
-        className
+        className,
       )}
     >
       {status}

@@ -15,14 +15,17 @@ export function AppLayout() {
   return (
     <>
       <AppHeader onMenuClick={() => setSidebarOpen(true)} />
-      <div className="flex w-full h-[calc(100vh-64px)] bg-[#E5E5E5]">
+      <div className="flex w-full h-[calc(100vh-10vh)] bg-[#E5E5E5]">
         <AppSidebar
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
         />
 
-        <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-          <main className="flex-1 overflow-y-auto pr-5 pt-2 relative">
+        <div
+          className="flex flex-col min-h-0 overflow-hidden"
+          style={{ height: "86vh", minHeight: "86vh", width: "91%" }}
+        >
+          <main className="flex-1 overflow-y-hidden pt-3 relative">
             <Outlet />
           </main>
         </div>

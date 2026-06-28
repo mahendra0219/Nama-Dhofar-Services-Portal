@@ -5,6 +5,11 @@ import { Button } from "@/components/ui/button";
 import { FilterBar } from "@/components/features/filters/FilterBar";
 import { Pagination } from "@/components/features/cases/Pagination";
 import { MOCK_APPROVED_CASES, ITEMS_PER_PAGE } from "@/config";
+import exportIcon from "@/assets/Coordinator/Export.svg";
+import EditIcon from "@/assets/Coordinator/Edit.svg";
+import FileBlue from "@/assets/Coordinator/File-blue.svg";
+import FileGreen from "@/assets/Coordinator/File-green.svg";
+import FilePurple from "@/assets/Coordinator/File-purple.svg";
 
 export default function ApprovedCases() {
   const [searchValue, setSearchValue] = useState("");
@@ -13,7 +18,6 @@ export default function ApprovedCases() {
   const [sentToCCMB, setSentToCCMB] = useState("All");
   const [ccmbCompleted, setCCMBCompleted] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
-  const ITEMS_PER_PAGE = 6; // Define items per page for pagination
   // Filter approved cases
   const filteredCases = MOCK_APPROVED_CASES.filter((item) => {
     if (searchValue) {
@@ -54,19 +58,19 @@ export default function ApprovedCases() {
   };
 
   return (
-    <div className="space-y-4 lg:space-y-6 animate-fade-in h-full flex flex-col">
+    <div className="animate-fade-in h-full flex flex-col rounded-t-lg">
       {/* Header */}
       <Card className="flex-shrink-0">
         <CardHeader className="pb-2">
-          <CardTitle className="text-lg lg:text-xl font-semibold text-primary">
+          <CardTitle className="text-2xl font-semibold text-primary">
             Approved Cases Dashboard
           </CardTitle>
-          <p className="text-xs lg:text-sm text-muted-foreground">
+          <p className="text-base font-medium text-muted-foreground">
             Total No. Of Cases: 129
           </p>
         </CardHeader>
         <CardContent className="space-y-0 p-0">
-          <div className="bg-primary text-primary-foreground p-4">
+          <div className="bg-primary text-primary-foreground p-4 overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               {/* Search */}
               <div className="relative flex-1">
@@ -135,16 +139,20 @@ export default function ApprovedCases() {
               </select>
 
               <div className="flex items-center gap-2">
+                <Button className="bg-white text-primary hover:bg-gray-100 text-sm  font-medium">
+                  <img src={exportIcon} alt="Export" className="w-4 h-4" />
+                </Button>
                 <Button
                   className="bg-white text-primary hover:bg-gray-100 text-sm font-medium"
                   onClick={() => setCurrentPage(1)}
                 >
                   Apply
                 </Button>
+
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   onClick={handleReset}
-                  className="text-sm bg-white/20 border-white/50 text-primary-foreground hover:bg-white/30"
+                  className="text-sm  text-[#A5A5A5] border-white/50 bg-[#E5E5E5]"
                 >
                   Reset
                 </Button>
@@ -152,13 +160,16 @@ export default function ApprovedCases() {
             </div>
           </div>
         </CardContent>
-        {/* </Card> */}
+      </Card>
 
-        {/* Table */}
-        {/* <Card className="flex-1 flex flex-col overflow-hidden"> */}
-        <CardContent className="flex-1 p-0 overflow-auto">
-          <table className="data-table">
-            <thead>
+      {/* Table */}
+      <Card className="pl-10 flex flex-col">
+        <CardContent
+          className="p-0 overflow-auto"
+          style={{ height: "53.5vh", overflowY: "auto" }}
+        >
+          <table className="approved-data-table data-table">
+            <thead className="bg-white text-primary-foreground sticky top-0 z-10">
               <tr>
                 <th className="w-8"></th>
                 <th>Case ID</th>
@@ -174,52 +185,60 @@ export default function ApprovedCases() {
               {paginatedCases.map((item, index) => (
                 <tr key={`${item.id}-${index}`} className="hover:bg-accent/50">
                   <td>
-                    <span className="inline-block w-5 h-8 rounded-sm bg-blue-500" />
+                    <div className="inline-block w-5 h-8 rounded-sm bg-blue-500"></div>
                   </td>
                   <td className="font-medium">{item.caseId}</td>
                   <td>{item.customerName}</td>
                   <td>{item.load}</td>
                   <td>
-                    <div className="flex items-center">
-                      <Button variant="outline" size="sm" className="text-xs">
+                    <div className="flex items-center justify-center">
+                      <Button
+                        variant="outline"
+                        className="text-xs h-8 w-16 rounded"
+                      >
                         Yes
                       </Button>
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="text-xs bg-primary text-white"
+                        className="text-xs bg-primary text-white h-8 w-16 rounded relative -left-2"
                       >
                         No
                       </Button>
                     </div>
                   </td>
                   <td>
-                    <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="icon" className="h-6 w-6">
-                        <ExternalLink className="h-3 w-3" />
+                    <div className="flex items-center justify-center gap-4">
+                      <Button variant="ghost" size="icon" className="h-3 w-3">
+                        <img src={EditIcon} alt="Edit" />
                       </Button>
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-xs gap-1"
+                        className="text-xs gap-1 h-6 w-35 bg-[#EAEAEA] text-[#999999] border-[#999999] hover:bg-[#EAEAEA] hover:text-[#999999]"
                       >
-                        <Send className="h-3 w-3" />
                         Send To UNE Eng
                       </Button>
                     </div>
                   </td>
                   <td>{item.date}</td>
                   <td>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center justify-center">
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 text-status-approved"
+                        className="h-7 w-7 text-status-approved"
                       >
-                        <Download className="h-4 w-4" />
+                        <img src={FileBlue} alt="File" className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <FileText className="h-4 w-4" />
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-status-approved"
+                      >
+                        <img src={FileGreen} alt="File" className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-7 w-7">
+                        <img src={FilePurple} alt="File" className="h-4 w-4" />
                       </Button>
                     </div>
                   </td>

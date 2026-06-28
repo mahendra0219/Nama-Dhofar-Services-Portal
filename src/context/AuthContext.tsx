@@ -4,7 +4,11 @@ import { User, UserRole, MOCK_USERS } from "@/config";
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (username: string, password: string, role?: UserRole) => Promise<boolean>;
+  login: (
+    username: string,
+    password: string,
+    role?: UserRole,
+  ) => Promise<boolean>;
   logout: () => void;
   switchRole: (role: UserRole) => void;
 }
@@ -14,10 +18,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
-  const login = async (username: string, password: string, role: UserRole = "surveyor"): Promise<boolean> => {
+  const login = async (
+    username: string,
+    password: string,
+    role: UserRole = "coordinator",
+  ): Promise<boolean> => {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 500));
-    
+
     // For demo, accept any credentials and use mock user based on role
     if (username && password) {
       setUser(MOCK_USERS[role]);

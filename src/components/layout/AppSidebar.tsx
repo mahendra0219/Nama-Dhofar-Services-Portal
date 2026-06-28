@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   LogOut,
 } from "lucide-react";
+import logOut from "../../assets/log-out.svg";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -75,8 +76,8 @@ export function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
             isOpen ? "translate-x-0" : "-translate-x-full",
           )}
           style={{
-            marginLeft: "2rem",
-            height: "90vh",
+            marginLeft: "3rem",
+            height: "88vh",
             borderRadius: "0.5rem",
             boxShadow: "0 4px 12px rgba(0, 0, 0, 0.3)",
           }}
@@ -86,33 +87,51 @@ export function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
             className="flex-1 w-full overflow-y-auto custom-scrollbar flex flex-col items-center"
             style={{ paddingTop: "1.5rem" }}
           >
-            <ul className="w-full space-y-1 px-1 flex flex-col items-center">
+            <>
               {navItems.map((item) => {
-                const Icon = iconMap[item.icon];
+                // const Icon = iconMap[item.icon];
+                const Icon = item.icon;
                 const isActive = location.pathname === item.path;
 
                 return (
-                  <li key={item.id}>
+                  <ul
+                    className="w-full space-y-1 px-0 flex flex-col items-center justify-center"
+                    style={{
+                      borderLeft: isActive ? "4px solid #9A5CA1" : "none",
+                    }}
+                    key={item.path}
+                  >
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <button
                           onClick={() => handleNavigate(item.path)}
                           className={cn(
                             "w-11 h-11 flex items-center justify-center rounded-lg transition-colors",
-                            isActive
-                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                              : "text-sidebar-foreground hover:bg-sidebar-accent/50",
                           )}
                         >
-                          <Icon className="h-5 w-5 flex-shrink-0" />
+                          {/* <Icon className="h-5 w-5 flex-shrink-0" /> */}
+                          <img
+                            src={isActive ? item.iconActive : item.icon}
+                            alt={item.label}
+                            style={{
+                              width: "20px",
+                              height: "20px",
+                            }}
+                          />
                         </button>
                       </TooltipTrigger>
-                      <TooltipContent side="right">{item.label}</TooltipContent>
+                      <TooltipContent
+                        side="right"
+                        color="#9A5CA1"
+                        style={{ color: "#9A5CA1" }}
+                      >
+                        {item.label}
+                      </TooltipContent>
                     </Tooltip>
-                  </li>
+                  </ul>
                 );
               })}
-            </ul>
+            </>
           </nav>
 
           {/* Footer with logout and close buttons */}
@@ -124,7 +143,7 @@ export function AppSidebar({ isOpen, onClose }: AppSidebarProps) {
                   onClick={handleLogout}
                   className="w-11 h-11 flex items-center justify-center rounded-lg text-sidebar-foreground hover:bg-destructive/20 hover:text-destructive transition-colors"
                 >
-                  <LogOut className="h-5 w-5" />
+                  <img src={logOut} alt="Logout" className="h-5 w-5" />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">Logout</TooltipContent>

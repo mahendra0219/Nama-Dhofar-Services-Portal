@@ -1,13 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"); */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Le Monde Livre Cla Std";
+  src: url("./assets/Fonts/LeMondeLivreClassicNormal1/LeMondeLivreClassicNormal.otf")
+    (format("opentype"));
+}
 /* Nama Dhofar Services Portal - Design System
    All colors, gradients, fonts, etc defined here.
    All colors MUST be HSL.
 */
+body {
+  font-family: "Le Monde Livre Cla Std" !important;
+  /* font-weight: 600; */
+}
 
 @layer base {
   :root {
@@ -150,7 +159,7 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
   }
 }
 
@@ -257,7 +266,7 @@
   /* Login background pattern */
   .login-bg-pattern {
     background-color: hsl(var(--login-bg));
-    background-image: url('/src/assets/login-bg.jpg');
+    background-image: url("/src/assets/login-bg.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -274,15 +283,15 @@
   }
 
   .data-table th {
-    @apply bg-muted px-4 py-3 text-left text-xs sm:text-sm font-medium text-muted-foreground whitespace-nowrap;
+    @apply bg-white text-left text-primary text-xs p-2 sm:text-sm font-medium text-center whitespace-nowrap;
   }
 
-  .data-table td {
-    @apply px-2 sm:px-4 py-3 text-xs sm:text-sm border-b border-border;
+  .data-table tbody td {
+    @apply text-xs sm:text-sm border-b p-[2px] border-b-2 border-t-2 border-border;
   }
 
   .data-table tr {
-    @apply hover:bg-[hsl(var(--table-row-hover))] transition-colors;
+    @apply hover:bg-[hsl(var(--table-row-hover))] text-center transition-colors;
   }
 
   /* Step wizard */
@@ -291,7 +300,7 @@
   }
 
   .step-indicator::after {
-    content: '';
+    content: "";
     @apply absolute top-1/2 left-full w-full h-0.5 bg-border -translate-y-1/2;
   }
 

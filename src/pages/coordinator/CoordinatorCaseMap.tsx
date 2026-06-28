@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, Check, ChevronRight, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -17,6 +17,9 @@ import {
 import { StepWizard } from "@/components/features/cases/StepWizard";
 import { ArcGISMap } from "@/components/features/maps/ArcGISMap";
 import { COORDINATOR_WORKFLOW_STEPS, ZONES, TEAMS } from "@/config";
+import { Dialog } from "@/components/ui/dialog";
+import { CaseStatus, STATUS_COLORS } from "@/config";
+import LocationIcon from "@/assets/Coordinator/Location.svg";
 
 export default function CoordinatorCaseMap() {
   const { caseId } = useParams();
@@ -29,7 +32,7 @@ export default function CoordinatorCaseMap() {
   const [showPSS, setShowPSS] = useState(false);
   const [showVDSS, setShowVDSS] = useState(false);
   const [showFeeders, setShowFeeders] = useState(false);
-
+  const colorClass = STATUS_COLORS[status] || "bg-muted";
   const handleConfirmAndClose = () => {
     // Would submit to API
     navigate("/coordinator/dashboard");
@@ -45,7 +48,7 @@ export default function CoordinatorCaseMap() {
             </h3>
 
             <div className="space-y-3">
-              <div>
+              <div className="flex items-center justify-between gap-2">
                 <Label htmlFor="krooki">krooki:</Label>
                 <div className="flex gap-2">
                   <Input
@@ -61,7 +64,7 @@ export default function CoordinatorCaseMap() {
               </div>
 
               <Button variant="outline" size="sm" className="gap-2">
-                <MapPin className="h-4 w-4" />
+                <img src={LocationIcon} alt="Location" className="h-4 w-4" />
                 Change The Location
               </Button>
 
@@ -75,11 +78,11 @@ export default function CoordinatorCaseMap() {
                   <Label htmlFor="planned">Planned</Label>
                 </div>
               </RadioGroup>
-
-              <Button className="w-full gap-2 bg-primary">
-                <Check className="h-4 w-4" />
-                Confirm Location
-              </Button>
+              <div className="w-full flex items-center justify-center gap-2">
+                <Button variant="outline" className="w-[50%] gap-2">
+                  Confirm Location
+                </Button>
+              </div>
             </div>
           </div>
         );
@@ -126,14 +129,16 @@ export default function CoordinatorCaseMap() {
                 </Select>
               </div>
 
-              <Button
-                className="w-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
-                onClick={handleConfirmAndClose}
-                disabled={!selectedZone || !selectedTeam}
-              >
-                <Check className="h-4 w-4" />
-                Confirm & Close Case
-              </Button>
+              <div className="w-full flex items-center justify-center gap-2">
+                <Button
+                  variant="outline"
+                  className="w-[50%] gap-2"
+                  onClick={() => handleConfirmAndClose()}
+                  // disabled={!selectedZone || !selectedTeam}
+                >
+                  Confirm & Close Case
+                </Button>
+              </div>
             </div>
           </div>
         );
@@ -144,41 +149,34 @@ export default function CoordinatorCaseMap() {
   };
 
   return (
-    <div className="space-y-4 animate-fade-in h-full flex flex-col">
+    <div>
       <Card className="flex-shrink-0">
         <CardHeader className="pb-2">
-          <CardTitle className="text-lg lg:text-xl font-semibold text-primary">
-            Coordinator Case Map
-          </CardTitle>
           {caseId && (
-            <p className="text-xs text-muted-foreground">Case ID: {caseId}</p>
+            <div
+              className="flex items-center gap-1 cursor-pointer"
+              onClick={() => navigate("/coordinator/dashboard")}
+            >
+              <div className="text-s text-primary underline">Cases /</div>
+              <div className={`h-3 w-3 ${colorClass} rounded-full`}></div>
+              <div className="text-xs text-muted-foreground">
+                Case ID: {caseId}
+              </div>
+            </div>
           )}
         </CardHeader>
       </Card>
 
-      {/* Breadcrumb */}
-
-      {/* Step Wizard */}
-      <Card>
-        <CardContent className="py-4">
-          <StepWizard
-            steps={COORDINATOR_WORKFLOW_STEPS}
-            currentStep={currentStep}
-            onStepClick={setCurrentStep}
-          />
-        </CardContent>
-      </Card>
-
       {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-4">
         {/* Left Panel - Controls */}
         <Card className="lg:col-span-1">
-          <CardContent className="p-4">
+          <CardContent className="p-4 h-[75vh] flex flex-col justify-between">
             {renderStepContent()}
 
             {/* Navigation */}
             <div className="flex gap-2 mt-6">
-              <Button
+              {/* <Button
                 variant="outline"
                 onClick={() =>
                   currentStep === 1
@@ -189,15 +187,16 @@ export default function CoordinatorCaseMap() {
               >
                 <ChevronLeft className="h-4 w-4" />
                 {currentStep === 1 ? "Back to List" : "Back"}
-              </Button>
+              </Button> */}
               {currentStep === 1 && (
-                <Button
-                  onClick={() => setCurrentStep(2)}
-                  className="flex-1 gap-2 bg-primary"
-                >
-                  Next
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
+                <div className="w-full flex items-center justify-end gap-2">
+                  <Button
+                    onClick={() => setCurrentStep(2)}
+                    className="flex-2 w-[120px] gap-2 bg-primary"
+                  >
+                    Next
+                  </Button>
+                </div>
               )}
             </div>
           </CardContent>
@@ -206,8 +205,15 @@ export default function CoordinatorCaseMap() {
         {/* Right Panel - Map */}
         <div className="lg:col-span-3">
           <Card className="h-[600px]">
-            <CardHeader className="pb-2">
-              <div className="flex items-center gap-4">
+            <CardContent className="h-[calc(100%-60px)] p-2">
+              <div className="relative top-[2%] z-10">
+                <StepWizard
+                  steps={COORDINATOR_WORKFLOW_STEPS}
+                  currentStep={currentStep}
+                  onStepClick={setCurrentStep}
+                />
+              </div>
+              <div className="flex items-center gap-4 relative left-[1%] top-[5%] z-10 w-[30%]">
                 <div className="flex items-center gap-2">
                   <Checkbox
                     id="pss"
@@ -239,8 +245,6 @@ export default function CoordinatorCaseMap() {
                   <Label htmlFor="feeders">Feeders</Label>
                 </div>
               </div>
-            </CardHeader>
-            <CardContent className="h-[calc(100%-60px)] p-2">
               <ArcGISMap className="h-full" />
             </CardContent>
           </Card>
